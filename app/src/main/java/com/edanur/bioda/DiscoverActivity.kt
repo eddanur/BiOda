@@ -32,6 +32,7 @@ class DiscoverActivity : AppCompatActivity() {
     private lateinit var layoutActions: LinearLayout
     private lateinit var layoutEmpty: MaterialCardView
     private lateinit var tvEmptySummary: TextView
+    private lateinit var btnOpenConnections: MaterialButton
 
     private var rankedMatches: List<MatchResult> = emptyList()
     private var currentIndex = 0
@@ -62,6 +63,7 @@ class DiscoverActivity : AppCompatActivity() {
         layoutActions = findViewById(R.id.layoutActions)
         layoutEmpty = findViewById(R.id.layoutEmpty)
         tvEmptySummary = findViewById(R.id.tvEmptySummary)
+        btnOpenConnections = findViewById(R.id.btnOpenConnections)
 
         val btnInspect = findViewById<MaterialButton>(R.id.btnInspect)
         val btnPass = findViewById<MaterialCardView>(R.id.btnPass)
@@ -86,6 +88,7 @@ class DiscoverActivity : AppCompatActivity() {
                 liked.add(name)
                 prefs.edit().putStringSet("liked_users", liked).apply()
 
+                updateConnectionsButtonText()
                 Toast.makeText(this, "$name beğenilenlere eklendi!", Toast.LENGTH_SHORT).show()
                 currentIndex++
                 renderCurrentCard()
@@ -111,9 +114,20 @@ class DiscoverActivity : AppCompatActivity() {
                 .setNeutralButton("Engelle / Şikâyet Et") { _, _ ->
                     val blocked = prefs.getStringSet("blocked_users", emptySet())?.toMutableSet() ?: mutableSetOf()
                     blocked.add(match.profile.username)
-                    prefs.edit().putStringSet("blocked_users", blocked).apply()
+                    val liked = prefs.getStringSet("liked_users", emptySet())?.toMutableSet() ?: mutableSetOf()
+                    liked.remove(match.profile.username)
+                    val requests = prefs.getStringSet("sent_requests", emptySet())?.toMutableSet() ?: mutableSetOf()
+                    requests.remove(match.profile.username)
+
+                    prefs.edit()
+                        .putStringSet("blocked_users", blocked)
+                        .putStringSet("liked_users", liked)
+                        .putStringSet("sent_requests", requests)
+                        .apply()
+
                     Toast.makeText(this, "${match.profile.username} engellendi.", Toast.LENGTH_SHORT).show()
                     loadMatches()
+                    updateConnectionsButtonText()
                     renderCurrentCard()
                 }
                 .show()
@@ -132,6 +146,10 @@ class DiscoverActivity : AppCompatActivity() {
         btnOpenSearch.setOnClickListener {
             startActivity(Intent(this, SearchActivity::class.java))
         }
+
+        btnOpenConnections.setOnClickListener {
+            startActivity(Intent(this, ConnectionsActivity::class.java))
+        }
     }
 
     override fun onResume() {
@@ -141,7 +159,20 @@ class DiscoverActivity : AppCompatActivity() {
             prefs.edit().putBoolean("reset_deck", false).apply()
         }
         loadMatches()
+        updateConnectionsButtonText()
         renderCurrentCard()
+    }
+
+    private fun updateConnectionsButtonText() {
+        val likedSet = prefs.getStringSet("liked_users", emptySet()) ?: emptySet()
+        val blockedSet = prefs.getStringSet("blocked_users", emptySet()) ?: emptySet()
+        val likedCount = MatchingEngine.sampleProfiles.count {
+            likedSet.contains(it.username) && !blockedSet.contains(it.username)
+        }
+        val blockedCount = MatchingEngine.sampleProfiles.count {
+            blockedSet.contains(it.username)
+        }
+        btnOpenConnections.text = "Beğenilenler ($likedCount) · Engellenenler ($blockedCount)"
     }
 
     private fun buildMyProfile(): UserProfile {
@@ -185,7 +216,11 @@ class DiscoverActivity : AppCompatActivity() {
             layoutActions.visibility = View.GONE
             layoutEmpty.visibility = View.VISIBLE
 
-            val likedCount = (prefs.getStringSet("liked_users", emptySet()) ?: emptySet()).size
+            val likedSet = prefs.getStringSet("liked_users", emptySet()) ?: emptySet()
+            val blockedSet = prefs.getStringSet("blocked_users", emptySet()) ?: emptySet()
+            val likedCount = MatchingEngine.sampleProfiles.count {
+                likedSet.contains(it.username) && !blockedSet.contains(it.username)
+            }
             tvEmptySummary.text = "Toplam $likedCount profili beğendin. Filtreleri değiştirip listeyi yenileyebilirsin."
             return
         }

@@ -140,7 +140,7 @@
                     android:id="@+id/tvUsername"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@deniz_24"
+                    android:text="kullanici"
                     android:textColor="@color/bioda_text_dark"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -399,7 +399,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBackProfile"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="54dp"
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
                 android:text="Geri"
@@ -413,7 +413,7 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenSearch"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="54dp"
                 android:layout_weight="2"
                 android:text="Arama ve filtre"
                 android:textAllCaps="false"
@@ -423,6 +423,22 @@
                 app:backgroundTint="@color/bioda_teal"
                 app:cornerRadius="14dp" />
         </LinearLayout>
+
+        <!-- Beğenilenler ve Engellenenler Butonu -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenConnections"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="Beğenilenler (0) · Engellenenler (0)"
+            android:textAllCaps="false"
+            android:textColor="@color/bioda_purple"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/white"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/bioda_purple"
+            app:strokeWidth="1.5dp" />
 
     </LinearLayout>
 </ScrollView>
