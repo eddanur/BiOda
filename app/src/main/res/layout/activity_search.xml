@@ -66,7 +66,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="10dp"
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="12dp"
             app:cardElevation="0dp"
@@ -88,6 +88,65 @@
                 android:textColorHint="@color/bioda_text_muted"
                 android:textSize="14sp" />
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Şehir Seç ve Yakınımdakiler Butonları -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSelectCity"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Şehir seç"
+                android:textAllCaps="false"
+                android:textColor="@color/bioda_purple"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/bioda_purple"
+                app:strokeWidth="1.5dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNearby"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Yakınımdakiler"
+                android:textAllCaps="false"
+                android:textColor="@color/bioda_purple"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/bioda_purple_light"
+                app:cornerRadius="12dp" />
+        </LinearLayout>
+
+        <!-- Konum / Seçili Şehir Bilgisi -->
+        <TextView
+            android:id="@+id/tvLocationStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="@color/bioda_teal_light"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/bioda_teal"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
         <!-- Minimum Eşleşme Oranı Kartı -->
         <com.google.android.material.card.MaterialCardView

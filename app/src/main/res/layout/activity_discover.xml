@@ -89,196 +89,282 @@
             android:id="@+id/cardCandidate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="18dp"
+            android:layout_marginBottom="12dp"
             app:cardBackgroundColor="@color/bioda_purple_card"
             app:cardCornerRadius="22dp"
             app:cardElevation="0dp"
             app:strokeColor="@color/bioda_border"
             app:strokeWidth="1dp">
 
-            <LinearLayout
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:padding="22dp">
+                android:layout_height="wrap_content">
 
-                <!-- Profil Sayacı -->
-                <TextView
-                    android:id="@+id/tvDeckCounter"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:layout_marginBottom="4dp"
-                    android:text="1 / 5"
-                    android:textColor="@color/bioda_text_muted"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="22dp">
 
-                <!-- Anonim Avatar Dairesi -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="86dp"
-                    android:layout_height="86dp"
-                    android:layout_marginBottom="14dp"
-                    app:cardBackgroundColor="@color/bioda_purple"
-                    app:cardCornerRadius="43dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="0dp">
+                    <!-- Profil Sayacı -->
+                    <TextView
+                        android:id="@+id/tvDeckCounter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginBottom="4dp"
+                        android:text="1 / 5"
+                        android:textColor="@color/bioda_text_muted"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <!-- Anonim Avatar Dairesi -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="86dp"
+                        android:layout_height="86dp"
+                        android:layout_marginBottom="14dp"
+                        app:cardBackgroundColor="@color/bioda_purple"
+                        app:cardCornerRadius="43dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <TextView
+                            android:id="@+id/tvAvatarInitial"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="D"
+                            android:textColor="@color/white"
+                            android:textSize="34sp"
+                            android:textStyle="bold" />
+                    </com.google.android.material.card.MaterialCardView>
 
                     <TextView
-                        android:id="@+id/tvAvatarInitial"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:text="D"
-                        android:textColor="@color/white"
-                        android:textSize="34sp"
+                        android:id="@+id/tvUsername"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kullanici"
+                        android:textColor="@color/bioda_text_dark"
+                        android:textSize="22sp"
                         android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:id="@+id/tvUsername"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="kullanici"
-                    android:textColor="@color/bioda_text_dark"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvCityDistrict"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="Burdur / Bucak"
+                        android:textColor="@color/bioda_text_muted"
+                        android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/tvCityDistrict"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginBottom="10dp"
-                    android:text="Burdur / Bucak"
-                    android:textColor="@color/bioda_text_muted"
-                    android:textSize="13sp" />
+                    <!-- Uyum Oranı Rozeti -->
+                    <TextView
+                        android:id="@+id/tvMatchScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/bioda_teal_light"
+                        android:paddingStart="16dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="6dp"
+                        android:text="84% uyum"
+                        android:textColor="@color/bioda_teal"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                <!-- Uyum Oranı Rozeti -->
-                <TextView
-                    android:id="@+id/tvMatchScore"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="18dp"
-                    android:background="@color/bioda_teal_light"
-                    android:paddingStart="16dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="6dp"
-                    android:text="84% uyum"
-                    android:textColor="@color/bioda_teal"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    <!-- Yıldız Puanı Rozeti -->
+                    <TextView
+                        android:id="@+id/tvRatingBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/bioda_purple_light"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingStart="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="6dp"
+                        android:text="☆ Henüz puanlanmadı"
+                        android:textColor="@color/bioda_purple"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-                <!-- Özet Kriter Kutusu -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="18dp"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="@color/bioda_border"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
+                    <!-- Özet Kriter Kutusu -->
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="14dp">
+                        android:layout_marginBottom="18dp"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bioda_border"
+                        app:strokeWidth="1dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="8dp"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="14dp">
 
-                            <TextView
-                                android:layout_width="0dp"
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Uyku düzeni"
-                                android:textColor="@color/bioda_text_muted"
-                                android:textSize="13sp" />
+                                android:layout_marginBottom="8dp"
+                                android:orientation="horizontal">
 
-                            <TextView
-                                android:id="@+id/tvSleepStatus"
-                                android:layout_width="wrap_content"
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Uyku düzeni"
+                                    android:textColor="@color/bioda_text_muted"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tvSleepStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Yüksek uyum"
+                                    android:textColor="@color/bioda_purple"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Yüksek uyum"
-                                android:textColor="@color/bioda_purple"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:layout_marginBottom="8dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Temizlik tercihi"
+                                    android:textColor="@color/bioda_text_muted"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tvCleanStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Benzer"
+                                    android:textColor="@color/bioda_teal"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Gürültü"
+                                    android:textColor="@color/bioda_text_muted"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tvNoiseStatus"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Yüksek uyum"
+                                    android:textColor="@color/bioda_purple"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
                         </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="8dp"
-                            android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnInspect"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:text="Uyum kırılımı ve profil"
+                        android:textAllCaps="false"
+                        android:textColor="@color/bioda_text_dark"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/bioda_border"
+                        app:strokeWidth="1dp" />
 
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Temizlik tercihi"
-                                android:textColor="@color/bioda_text_muted"
-                                android:textSize="13sp" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReviews"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="Yorumlar ve puanla"
+                        android:textAllCaps="false"
+                        android:textColor="@color/bioda_purple"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/bioda_purple_light"
+                        app:cornerRadius="12dp" />
 
-                            <TextView
-                                android:id="@+id/tvCleanStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Benzer"
-                                android:textColor="@color/bioda_teal"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
+                </LinearLayout>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Gürültü"
-                                android:textColor="@color/bioda_text_muted"
-                                android:textSize="13sp" />
-
-                            <TextView
-                                android:id="@+id/tvNoiseStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Yüksek uyum"
-                                android:textColor="@color/bioda_purple"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnInspect"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:text="Profili incele"
-                    android:textAllCaps="false"
-                    android:textColor="@color/bioda_text_dark"
+                <!-- Sola Kaydırma Rozeti -->
+                <TextView
+                    android:id="@+id/tvSwipePassBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="16dp"
+                    android:alpha="0"
+                    android:background="@color/bioda_purple_light"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:rotation="-12"
+                    android:text="GEÇ"
+                    android:textColor="@color/bioda_purple"
                     android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="12dp"
-                    app:strokeColor="@color/bioda_border"
-                    app:strokeWidth="1dp" />
+                    android:textStyle="bold" />
 
-            </LinearLayout>
+                <!-- Sağa Kaydırma Rozeti -->
+                <TextView
+                    android:id="@+id/tvSwipeLikeBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="16dp"
+                    android:alpha="0"
+                    android:background="@color/bioda_teal_light"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:rotation="12"
+                    android:text="BEĞEN"
+                    android:textColor="@color/bioda_teal"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Geç / Beğen Düğmeleri -->
+        <TextView
+            android:id="@+id/tvSwipeHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="Kartı sağa kaydır: Beğen · Sola kaydır: Geç"
+            android:textColor="@color/bioda_text_muted"
+            android:textSize="12sp" />
+
+        <!-- Geç / Geri Al / Beğen Düğmeleri -->
         <LinearLayout
             android:id="@+id/layoutActions"
             android:layout_width="match_parent"
@@ -291,7 +377,7 @@
                 android:id="@+id/btnPass"
                 android:layout_width="68dp"
                 android:layout_height="68dp"
-                android:layout_marginEnd="36dp"
+                android:layout_marginEnd="20dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
@@ -307,6 +393,32 @@
                     android:text="✕"
                     android:textColor="@color/bioda_purple"
                     android:textSize="26sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnUndo"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="20dp"
+                android:alpha="0.4"
+                android:clickable="true"
+                android:enabled="false"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/bioda_border"
+                app:strokeWidth="1dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="↺"
+                    android:textColor="@color/bioda_purple"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -370,6 +482,20 @@
                     android:text="Beğendiğin profiller kaydedildi."
                     android:textColor="@color/bioda_text_muted"
                     android:textSize="14sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUndoEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Son işlemi geri al"
+                    android:textAllCaps="false"
+                    android:textColor="@color/bioda_purple"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:backgroundTint="@color/bioda_purple_light"
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRestart"

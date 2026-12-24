@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#1E1924</color>
+
+    <!-- BiOda Karanlık Tema Renkleri -->
+    <color name="bioda_purple">#C8A4E3</color>
+    <color name="bioda_purple_light">#322440</color>
+    <color name="bioda_purple_card">#261E30</color>
+    <color name="bioda_teal">#3EC7BC</color>
+    <color name="bioda_teal_light">#173634</color>
+    <color name="bioda_bg">#120F16</color>
+    <color name="bioda_text_dark">#F2EEF7</color>
+    <color name="bioda_text_muted">#ABA3B5</color>
+    <color name="bioda_border">#3D334A</color>
+</resources>

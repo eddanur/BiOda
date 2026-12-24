@@ -75,7 +75,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- İsteğe Bağlı Aç/Kapat Kartı -->
+        <!-- İsteğe Bağlı Aç/Kapat Kartı (İki Taraflı Onay) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -88,43 +88,88 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="14dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="İki tarafın tercihiyle açılır"
-                        android:textColor="@color/bioda_purple"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Yalnızca düzenli sabit giderler"
-                        android:textColor="@color/bioda_text_muted"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/swExpensesEnabled"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checked="true" />
+                    android:text="İki tarafın tercihiyle açılır"
+                    android:textColor="@color/bioda_purple"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvApprovalStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Diğer tarafın onayı bekleniyor"
+                    android:textColor="@color/bioda_text_muted"
+                    android:textSize="12sp" />
+
+                <!-- Benim Onayım -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Benim onayım"
+                        android:textColor="@color/bioda_text_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swExpensesEnabled"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:alpha="0.2"
+                    android:background="@color/bioda_purple" />
+
+                <!-- Ev Arkadaşımın Onayı -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Ev arkadaşımın onayı (demo)"
+                        android:textColor="@color/bioda_text_dark"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/swRoommateApproval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="false" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Kapalıyken Gösterilen Bilgilendirme -->
+        <!-- Kapalıyken / Onay Beklerken Gösterilen Bilgilendirme -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardDisabledNote"
             android:layout_width="match_parent"
@@ -138,10 +183,11 @@
             app:strokeWidth="1dp">
 
             <TextView
+                android:id="@+id/tvDisabledNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="20dp"
-                android:text="Ortak gider takibi şu an kapalı. Ev arkadaşınla birlikte kullanmak isterseniz yukarıdaki anahtardan dilediğiniz zaman açabilirsiniz."
+                android:text="Diğer tarafın onayı bekleniyor. Ev arkadaşın da onay verdiğinde ortak gider tablosu ve ödeme takibi burada açılır."
                 android:textColor="@color/bioda_text_muted"
                 android:textSize="14sp" />
         </com.google.android.material.card.MaterialCardView>
@@ -152,6 +198,69 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
+            <!-- Ay Seçici -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/bioda_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="8dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevMonth"
+                        android:layout_width="44dp"
+                        android:layout_height="40dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="0dp"
+                        android:text="‹"
+                        android:textColor="@color/bioda_purple"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/bioda_purple_light"
+                        app:cornerRadius="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Aralık 2026"
+                        android:textColor="@color/bioda_text_dark"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextMonth"
+                        android:layout_width="44dp"
+                        android:layout_height="40dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:padding="0dp"
+                        android:text="›"
+                        android:textColor="@color/bioda_purple"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/bioda_purple_light"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -216,7 +325,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="0dp"
@@ -228,48 +337,106 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingStart="16dp"
-                    android:paddingTop="8dp"
+                    android:paddingTop="6dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="8dp">
+                    android:paddingBottom="6dp">
 
                     <!-- Kira -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Kira"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/etRent"
-                            android:layout_width="110dp"
-                            android:layout_height="40dp"
-                            android:background="@color/bioda_bg"
-                            android:gravity="end|center_vertical"
-                            android:importantForAutofill="no"
-                            android:inputType="number"
-                            android:maxLength="7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="10dp"
-                            android:text="15000"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Kira"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <EditText
+                                android:id="@+id/etRent"
+                                android:layout_width="110dp"
+                                android:layout_height="40dp"
+                                android:background="@color/bioda_bg"
+                                android:gravity="end|center_vertical"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:maxLength="7"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="10dp"
+                                android:text="15000"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="TL"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="TL"
-                            android:textColor="@color/bioda_text_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPayerRent"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:maxLines="1"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:text="Ödeyen: Seç"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/white"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/bioda_border"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnStatusRent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="92dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="Bekliyor"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_purple"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/bioda_purple_light"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                     <View
@@ -280,41 +447,99 @@
                     <!-- Elektrik -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Elektrik"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/etElectric"
-                            android:layout_width="110dp"
-                            android:layout_height="40dp"
-                            android:background="@color/bioda_bg"
-                            android:gravity="end|center_vertical"
-                            android:importantForAutofill="no"
-                            android:inputType="number"
-                            android:maxLength="7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="10dp"
-                            android:text="1200"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Elektrik"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <EditText
+                                android:id="@+id/etElectric"
+                                android:layout_width="110dp"
+                                android:layout_height="40dp"
+                                android:background="@color/bioda_bg"
+                                android:gravity="end|center_vertical"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:maxLength="7"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="10dp"
+                                android:text="1200"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="TL"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="TL"
-                            android:textColor="@color/bioda_text_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPayerElectric"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:maxLines="1"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:text="Ödeyen: Seç"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/white"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/bioda_border"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnStatusElectric"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="92dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="Bekliyor"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_purple"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/bioda_purple_light"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                     <View
@@ -325,41 +550,99 @@
                     <!-- Su -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Su"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/etWater"
-                            android:layout_width="110dp"
-                            android:layout_height="40dp"
-                            android:background="@color/bioda_bg"
-                            android:gravity="end|center_vertical"
-                            android:importantForAutofill="no"
-                            android:inputType="number"
-                            android:maxLength="7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="10dp"
-                            android:text="350"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Su"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <EditText
+                                android:id="@+id/etWater"
+                                android:layout_width="110dp"
+                                android:layout_height="40dp"
+                                android:background="@color/bioda_bg"
+                                android:gravity="end|center_vertical"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:maxLength="7"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="10dp"
+                                android:text="350"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="TL"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="TL"
-                            android:textColor="@color/bioda_text_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPayerWater"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:maxLines="1"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:text="Ödeyen: Seç"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/white"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/bioda_border"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnStatusWater"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="92dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="Bekliyor"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_purple"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/bioda_purple_light"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                     <View
@@ -370,41 +653,99 @@
                     <!-- Doğal gaz -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Doğal gaz"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/etGas"
-                            android:layout_width="110dp"
-                            android:layout_height="40dp"
-                            android:background="@color/bioda_bg"
-                            android:gravity="end|center_vertical"
-                            android:importantForAutofill="no"
-                            android:inputType="number"
-                            android:maxLength="7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="10dp"
-                            android:text="900"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Doğal gaz"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <EditText
+                                android:id="@+id/etGas"
+                                android:layout_width="110dp"
+                                android:layout_height="40dp"
+                                android:background="@color/bioda_bg"
+                                android:gravity="end|center_vertical"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:maxLength="7"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="10dp"
+                                android:text="900"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="TL"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="TL"
-                            android:textColor="@color/bioda_text_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPayerGas"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:maxLines="1"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:text="Ödeyen: Seç"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/white"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/bioda_border"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnStatusGas"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="92dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="Bekliyor"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_purple"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/bioda_purple_light"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                     <View
@@ -415,45 +756,125 @@
                     <!-- İnternet / aidat -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
 
-                        <TextView
-                            android:layout_width="0dp"
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="İnternet / aidat"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
 
-                        <EditText
-                            android:id="@+id/etInternet"
-                            android:layout_width="110dp"
-                            android:layout_height="40dp"
-                            android:background="@color/bioda_bg"
-                            android:gravity="end|center_vertical"
-                            android:importantForAutofill="no"
-                            android:inputType="number"
-                            android:maxLength="7"
-                            android:paddingStart="8dp"
-                            android:paddingEnd="10dp"
-                            android:text="1000"
-                            android:textColor="@color/bioda_text_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="İnternet / aidat"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <EditText
+                                android:id="@+id/etInternet"
+                                android:layout_width="110dp"
+                                android:layout_height="40dp"
+                                android:background="@color/bioda_bg"
+                                android:gravity="end|center_vertical"
+                                android:importantForAutofill="no"
+                                android:inputType="number"
+                                android:maxLength="7"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="10dp"
+                                android:text="1000"
+                                android:textColor="@color/bioda_text_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="TL"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:text="TL"
-                            android:textColor="@color/bioda_text_muted"
-                            android:textSize="13sp" />
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnPayerInternet"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:maxLines="1"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:text="Ödeyen: Seç"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_text_muted"
+                                android:textSize="12sp"
+                                app:backgroundTint="@color/white"
+                                app:cornerRadius="8dp"
+                                app:strokeColor="@color/bioda_border"
+                                app:strokeWidth="1dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnStatusInternet"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:minWidth="92dp"
+                                android:minHeight="0dp"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="Bekliyor"
+                                android:textAllCaps="false"
+                                android:textColor="@color/bioda_purple"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/bioda_purple_light"
+                                app:cornerRadius="8dp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Ek Gider Kalemleri Listesi ve Ekleme Butonu -->
+            <LinearLayout
+                android:id="@+id/containerExtraExpenses"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddExpense"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="16dp"
+                android:text="+ Ek gider / kategori ekle"
+                android:textAllCaps="false"
+                android:textColor="@color/bioda_purple"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/bioda_purple"
+                app:strokeWidth="1.5dp" />
 
             <!-- Payınıza Düşen Tutar Özeti -->
             <com.google.android.material.card.MaterialCardView
@@ -521,6 +942,30 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="8dp"
+                        android:alpha="0.25"
+                        android:background="@color/bioda_teal" />
+
+                    <TextView
+                        android:id="@+id/tvPaidStatusSummary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ödendi: 0 / 5 • Bekliyor: 5"
+                        android:textColor="@color/bioda_teal"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerBalanceSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="vertical" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -528,6 +973,75 @@
                         android:text="Market gibi günlük küçük harcamalar bu panoya dahil değildir."
                         android:textColor="@color/bioda_text_muted"
                         android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Aylık Geçmiş Kartı -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/bioda_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Aylık geçmiş"
+                            android:textColor="@color/bioda_text_dark"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSaveMonthHistory"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="Bu ayı kaydet"
+                            android:textAllCaps="false"
+                            android:textColor="@color/bioda_purple"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="@color/bioda_purple_light"
+                            app:cornerRadius="8dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvNoHistory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Henüz kayıtlı ay özeti yok."
+                        android:textColor="@color/bioda_text_muted"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:id="@+id/containerMonthHistory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

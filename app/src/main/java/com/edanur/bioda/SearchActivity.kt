@@ -1,10 +1,12 @@
 package com.edanur.bioda
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.location.Location
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -16,6 +18,7 @@ import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -29,13 +32,37 @@ class SearchActivity : AppCompatActivity() {
 
     private lateinit var prefs: SharedPreferences
     private lateinit var etSearchCity: EditText
+    private lateinit var btnSelectCity: MaterialButton
+    private lateinit var btnNearby: MaterialButton
+    private lateinit var tvLocationStatus: TextView
     private lateinit var sbMinScore: SeekBar
     private lateinit var tvMinScoreLabel: TextView
     private lateinit var tvResultCount: TextView
     private lateinit var containerResults: LinearLayout
     private lateinit var tvNoResults: TextView
 
+    private lateinit var locationHelper: LocationHelper
+    private var userLocation: Location? = null
+    private var isNearbyActive: Boolean = false
+
     private val trLocale = Locale.forLanguageTag("tr-TR")
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val fineGranted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
+        val coarseGranted = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+
+        if (fineGranted || coarseGranted) {
+            fetchNearbyLocation()
+        } else {
+            isNearbyActive = false
+            userLocation = null
+            btnNearby.text = "Yakınımdakiler"
+            showLocationStatus("Konum izni verilmedi. Şehir seçerek filtreleyebilirsin.")
+            renderResults()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +76,12 @@ class SearchActivity : AppCompatActivity() {
         }
 
         prefs = getSharedPreferences("bioda_prefs", Context.MODE_PRIVATE)
+        locationHelper = LocationHelper(this)
 
         etSearchCity = findViewById(R.id.etSearchCity)
+        btnSelectCity = findViewById(R.id.btnSelectCity)
+        btnNearby = findViewById(R.id.btnNearby)
+        tvLocationStatus = findViewById(R.id.tvLocationStatus)
         sbMinScore = findViewById(R.id.sbMinScore)
         tvMinScoreLabel = findViewById(R.id.tvMinScoreLabel)
         tvResultCount = findViewById(R.id.tvResultCount)
@@ -80,11 +111,36 @@ class SearchActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
+                val query = s?.toString()?.trim().orEmpty()
+                val matchedCity = CityData.findByName(query)
+                btnSelectCity.text = matchedCity?.name ?: "Şehir seç"
                 renderResults()
             }
         })
 
+        btnSelectCity.setOnClickListener {
+            showCityPickerDialog()
+        }
+
+        btnNearby.setOnClickListener {
+            if (locationHelper.hasLocationPermission()) {
+                fetchNearbyLocation()
+            } else {
+                locationPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.ACCESS_FINE_LOCATION,
+                        Manifest.permission.ACCESS_COARSE_LOCATION
+                    )
+                )
+            }
+        }
+
         tvClearFilter.setOnClickListener {
+            isNearbyActive = false
+            userLocation = null
+            btnNearby.text = "Yakınımdakiler"
+            btnSelectCity.text = "Şehir seç"
+            tvLocationStatus.visibility = View.GONE
             etSearchCity.setText("")
             sbMinScore.progress = 0
             updateScoreLabel(0)
@@ -118,7 +174,83 @@ class SearchActivity : AppCompatActivity() {
         renderResults()
     }
 
+    override fun onDestroy() {
+        locationHelper.cancel()
+        super.onDestroy()
+    }
+
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun showCityPickerDialog() {
+        val items = CityData.cityNames.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("Şehir seç")
+            .setItems(items) { _, which ->
+                val selected = items[which]
+                if (selected == "Tüm Şehirler") {
+                    etSearchCity.setText("")
+                } else {
+                    etSearchCity.setText(selected)
+                    etSearchCity.setSelection(selected.length)
+                }
+            }
+            .setNegativeButton("İptal", null)
+            .show()
+    }
+
+    private fun fetchNearbyLocation() {
+        btnNearby.isEnabled = false
+        showLocationStatus("Konum alınıyor...")
+
+        locationHelper.fetchCurrentLocation(
+            onSuccess = { location ->
+                if (isFinishing || isDestroyed) return@fetchCurrentLocation
+                btnNearby.isEnabled = true
+                userLocation = location
+                isNearbyActive = true
+                btnNearby.text = "Yakınımdakiler (Açık)"
+
+                val nearest = CityData.nearestCity(location.latitude, location.longitude)
+                val nearestText = if (nearest != null) " • En yakın: ${nearest.name}" else ""
+                showLocationStatus("Yakınımdakiler aktif$nearestText")
+                renderResults()
+            },
+            onUnavailable = {
+                if (isFinishing || isDestroyed) return@fetchCurrentLocation
+                btnNearby.isEnabled = true
+                isNearbyActive = false
+                userLocation = null
+                btnNearby.text = "Yakınımdakiler"
+                showLocationStatus("Konum alınamadı. Cihaz konumunu açıp tekrar dene veya şehir seç.")
+                renderResults()
+            }
+        )
+    }
+
+    private fun showLocationStatus(message: String) {
+        tvLocationStatus.text = message
+        tvLocationStatus.visibility = View.VISIBLE
+    }
+
+    private fun formatDistance(distanceKm: Float): String {
+        return if (distanceKm < 10f) {
+            String.format(trLocale, "%.1f km", distanceKm)
+        } else {
+            String.format(trLocale, "%.0f km", distanceKm)
+        }
+    }
+
+    private fun distanceKmFor(profile: UserProfile): Float? {
+        val loc = userLocation ?: return null
+        if (!isNearbyActive) return null
+        val cityCoord = CityData.coordinatesFor(profile.cityDistrict) ?: return null
+        return CityData.distanceKm(
+            loc.latitude,
+            loc.longitude,
+            cityCoord.latitude,
+            cityCoord.longitude
+        )
+    }
 
     private fun updateScoreLabel(score: Int) {
         tvMinScoreLabel.text = if (score == 0) {
@@ -162,7 +294,19 @@ class SearchActivity : AppCompatActivity() {
             }
             .map { MatchingEngine.calculateMatch(me, it) }
             .filter { it.scorePercent >= minScore }
-            .sortedByDescending { it.scorePercent }
+            .map { match -> match to distanceKmFor(match.profile) }
+            .let { list ->
+                if (isNearbyActive && userLocation != null) {
+                    list.sortedWith(
+                        compareBy<Pair<MatchResult, Float?>>(
+                            { it.second ?: Float.MAX_VALUE },
+                            { -it.first.scorePercent }
+                        )
+                    )
+                } else {
+                    list.sortedByDescending { it.first.scorePercent }
+                }
+            }
 
         tvResultCount.text = "${filtered.size} profil bulundu"
 
@@ -172,12 +316,12 @@ class SearchActivity : AppCompatActivity() {
         }
         tvNoResults.visibility = View.GONE
 
-        for (match in filtered) {
-            containerResults.addView(createProfileRowCard(match))
+        for ((match, distanceKm) in filtered) {
+            containerResults.addView(createProfileRowCard(match, distanceKm))
         }
     }
 
-    private fun createProfileRowCard(match: MatchResult): View {
+    private fun createProfileRowCard(match: MatchResult, distanceKm: Float?): View {
         val card = MaterialCardView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -251,8 +395,9 @@ class SearchActivity : AppCompatActivity() {
             .joinToString(" · ") { it.key }
             .ifEmpty { "Kriter karşılaştırması" }
 
+        val distancePart = if (distanceKm != null) " • ${formatDistance(distanceKm)}" else ""
         val tvSub = TextView(this).apply {
-            text = "${match.profile.cityDistrict} • $topCriteria"
+            text = "${match.profile.cityDistrict}$distancePart • $topCriteria"
             textSize = 12f
             setTextColor(ContextCompat.getColor(this@SearchActivity, R.color.bioda_text_muted))
             setPadding(0, dp(2), 0, 0)
@@ -281,15 +426,18 @@ class SearchActivity : AppCompatActivity() {
         card.addView(row)
 
         card.setOnClickListener {
-            showMatchDialog(match)
+            showMatchDialog(match, distanceKm)
         }
 
         return card
     }
 
-    private fun showMatchDialog(match: MatchResult) {
+    private fun showMatchDialog(match: MatchResult, distanceKm: Float?) {
         val detailsText = buildString {
             append("Şehir: ${match.profile.cityDistrict}\n")
+            if (distanceKm != null) {
+                append("Mesafe: ${formatDistance(distanceKm)}\n")
+            }
             append("Toplam uyum: %${match.scorePercent}\n")
             append("Gizlilik: Anonim profil (gerçek ad gösterilmez)\n\n")
             match.criterionDetails.forEach { (criterion, status) ->
